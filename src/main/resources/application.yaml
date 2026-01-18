@@ -1,6 +1,33 @@
+# ===============================
+# COMMON CONFIG (Local + Railway)
+# ===============================
 spring:
   application:
     name: Tracker-pro
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: always
+    include-binding-errors: always
+
+jwt:
+  secret: 3cfa76ef14937c1c0ea519f8fc057a80fcd04a7420f8e8bcd0a7567c272e007b
+  expiration: 86400000
+
+app:
+  mail:
+    from: ${APP_MAIL_FROM:sathiyan.pm.inzoho@gmail.com}
+    from-name: ${APP_MAIL_FROM_NAME:TrackerPro HR Team}
+
+# ===============================
+# DEVELOPMENT PROFILE (LOCAL)
+# ===============================
+---
+spring:
+  config:
+    activate:
+      on-profile: development
 
   datasource:
     url: jdbc:mysql://localhost:3306/trackerpro_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
@@ -15,12 +42,11 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.MySQLDialect
 
-  # Email Configuration (Gmail SMTP)
   mail:
     host: smtp.gmail.com
     port: 587
-    username: sathiyan.pm.inzoho@gmail.com          # Replace with your Gmail
-    password: gdgkpozyyhxbvbdn    # Replace with App Password
+    username: sathiyan.pm.inzoho@gmail.com
+    password: gdgkpozyyhxbvbdn
     properties:
       mail:
         smtp:
@@ -32,20 +58,40 @@ spring:
           timeout: 5000
           writetimeout: 5000
 
-# JWT Configuration
-jwt:
-  secret: 3cfa76ef14937c1c0ea519f8fc057a80fcd04a7420f8e8bcd0a7567c272e007b
-  expiration: 86400000  # 24 hours in milliseconds
+# ===============================
+# PRODUCTION PROFILE (RAILWAY)
+# ===============================
+---
+spring:
+  config:
+    activate:
+      on-profile: production
 
-# Server Configuration
-server:
-  port: 8080
-  error:
-    include-message: always
-    include-binding-errors: always
+  datasource:
+    url: jdbc:mysql://${MYSQLHOST}:${MYSQLPORT}/${MYSQLDATABASE}
+    username: ${MYSQLUSER}
+    password: ${MYSQLPASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
 
-# Custom email settings
-app:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+
   mail:
-    from: sathiyan.pm.inzoho@gmail.com              # Sender email
-    from-name: TrackerPro HR Team           # Sender display name
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
