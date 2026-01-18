@@ -2,7 +2,7 @@
 
 A secure Spring Boot application with JWT authentication, role-based authorization, and H2 in-memory database.
 
-## 🚀 Features
+##  Features
 
 - **JWT Authentication**: Secure token-based authentication system
 - **Role-Based Authorization**: Four user roles - ADMIN, HR, FACULTY, STUDENT
@@ -12,20 +12,20 @@ A secure Spring Boot application with JWT authentication, role-based authorizati
 - **Exception Handling**: Global exception handler for consistent error responses
 - **CORS Support**: Configured for cross-origin requests
 
-## 📋 Prerequisites
+## Prerequisites
 
 - Java 17 or higher
 - Maven 3.6+ or use the included Maven wrapper (mvnw)
 - A modern web browser
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 - **Backend**: Spring Boot 4.0.0, Spring Security, JWT (JJWT 0.12.5)
 - **Database**: H2 (in-memory), MySQL ready for production
 - **Frontend**: HTML5, CSS3, JavaScript (Vanilla)
 - **Build Tool**: Maven
 
-## 📦 Installation
+## Installation
 
 ### 1. Clone the Repository
 
@@ -56,7 +56,7 @@ java -jar target/Tracker-pro-0.0.1-SNAPSHOT.jar
 
 The application will start on `http://localhost:8080`
 
-## 🔐 Default Admin Credentials
+##  Default Admin Credentials
 
 A default admin user is automatically created on application startup:
 
@@ -64,7 +64,7 @@ A default admin user is automatically created on application startup:
 - **Password**: `admin123`
 - **Role**: ADMIN
 
-## 📚 API Endpoints
+##  API Endpoints
 
 ### Authentication Endpoints
 
@@ -150,7 +150,7 @@ For accessing protected endpoints, include the JWT token in the Authorization he
 Authorization: Bearer <your-jwt-token>
 ```
 
-## 🗃️ Database Configuration
+##  Database Configuration
 
 ### H2 Database (Current - Testing)
 
@@ -181,7 +181,7 @@ spring:
         dialect: org.hibernate.dialect.MySQLDialect
 ```
 
-## 🎭 User Roles
+## User Roles
 
 1. **STUDENT**: Default role for registered users
 2. **HR**: Human Resources role
@@ -234,7 +234,7 @@ spring:
 ### 3. Home Page (`index.html`)
 - Landing page after successful login
 
-## 🧪 Testing
+## Testing
 
 ### Using cURL
 
@@ -271,7 +271,7 @@ curl -X POST http://localhost:8080/api/auth/register \
 4. After successful registration, you'll be redirected to login
 5. Login with your credentials or use the admin account
 
-## 📂 Project Structure
+📂 Project Structure
 
 ```
 Tracker-pro/
@@ -337,7 +337,7 @@ server:
     include-binding-errors: always
 ```
 
-## 🐛 Error Handling
+ Error Handling
 
 The application provides detailed error responses:
 
@@ -364,7 +364,7 @@ The application provides detailed error responses:
 }
 ```
 
-## 🔄 Token Refresh
+ Token Refresh
 
 JWT tokens are valid for 24 hours. After expiration, users need to log in again.
 Token refresh functionality can be implemented in future versions.
@@ -383,16 +383,5 @@ Token refresh functionality can be implemented in future versions.
 - [ ] Implement token refresh mechanism
 - [ ] Add rate limiting
 - [ ] Set up monitoring and alerts
-
-## 📄 License
-
-This project is part of the TrackerPro system.
-
-## 👥 Support
-
-For issues and questions, please contact the development team.
-
 ---
 
-**Version**: 0.0.1-SNAPSHOT  
-**Last Updated**: November 2025
